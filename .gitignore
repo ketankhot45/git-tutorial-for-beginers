@@ -1,0 +1,5 @@
+db.sql
+password.txt
+*.log  
+nodes/
+!5.notignore.log
