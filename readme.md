@@ -1,4 +1,4 @@
-#A sample Repo for testing hot git works
+#A sample Repo for testing how git works
 
 The Best Ways are
 
@@ -7,5 +7,8 @@ The Best Ways are
 -Sleep
 
 -Code
- 
+
 -Repeat
+
+
+Thats it, Thank Tou
