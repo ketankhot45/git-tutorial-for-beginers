@@ -1,4 +1,4 @@
-#A sample Repo for testing how git works
+#A sample Repository for testing how git works
 
 The Best to code are listed below here:
 
