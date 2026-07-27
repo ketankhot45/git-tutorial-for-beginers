@@ -1,272 +1,572 @@
-==========================================
-         GIT & GITHUB QUICK NOTES
-==========================================
+=========================================================
+              GIT & GITHUB COMPLETE NOTES
+=========================================================
 
-WHAT IS GIT?
-------------
-Git = Version Control System
-→ Tracks changes in project files.
-→ Helps collaborate with other developers.
-→ Stores project history.
+Git
+→ Version Control System
+→ Tracks code changes
 
-WHAT IS GITHUB?
----------------
-GitHub = Cloud platform to store Git repositories online.
+GitHub
+→ Online platform to store Git repositories
 
-==========================================
-GIT WORKFLOW
-==========================================
+
+=========================================================
+1. GIT WORKFLOW
+=========================================================
 
 Working Directory
         ↓
-    git status
+git add <file> / git add .
         ↓
-     git add .
+Staging Area
         ↓
-   Staging Area
+git commit -m "<message>"
         ↓
-git commit -m "Message"
+Local Repository
         ↓
- Local Repository
+git push
         ↓
-    git push
-        ↓
- GitHub Repository
-
-To download latest changes:
 GitHub Repository
-        ↓
-     git pull
-        ↓
- Local Repository
 
-==========================================
-GIT SETUP (Run Once)
-==========================================
 
-git --version
-→ Check Git installation
+=========================================================
+2. git init
+=========================================================
 
-git config --global user.name "Your Name"
-→ Set username
+Function
+→ Initializes Git in a project
+→ Creates .git folder
 
-git config --global user.email "your@email.com"
-→ Set email
+Command
 
-git config --global core.editor "code --wait"
-→ Set VS Code as Git editor
-
-git config --list
-→ Show Git configuration
-
-==========================================
-START A PROJECT
-==========================================
-
-Create Folder
-      ↓
 git init
-      ↓
-.git folder created
-      ↓
-Git starts tracking project
 
-==========================================
-MOST USED COMMANDS
-==========================================
+Example
+
+git init
+
+
+=========================================================
+3. git status
+=========================================================
+
+Function
+→ Shows current repository status
+
+Shows
+✔ Modified Files
+✔ Untracked Files
+✔ Staged Files
+✔ Current Branch
+
+Command
 
 git status
-→ Shows changed files
+
+
+=========================================================
+4. git add
+=========================================================
+
+Function
+→ Moves files from Working Directory
+  to Staging Area
+
+Add One File
+
+git add <file_name>
+
+Example
+
+git add index.html
+
+Add All Files
 
 git add .
-→ Adds all files to staging area
 
-git add filename
-→ Adds only one file
 
-git commit -m "Message"
-→ Saves a snapshot
+=========================================================
+5. git commit
+=========================================================
 
-git log
+Function
+→ Saves a snapshot of staged files
+
+Command
+
+git commit -m "<Commit Message>"
+
+Example
+
+git commit -m "Added Login Page"
+
+
+=========================================================
+6. git log
+=========================================================
+
+Function
 → Shows commit history
 
+Commands
+
+git log
+
 git log --oneline
-→ Short commit history
+
+
+=========================================================
+7. git diff
+=========================================================
+
+Function
+→ Shows changes inside files
+
+Unstaged Changes
 
 git diff
-→ Shows what changed
+
+Staged Changes
 
 git diff --staged
-→ Shows staged changes
 
-==========================================
+
+=========================================================
+8. CLONING REPOSITORY
+=========================================================
+
+Function
+→ Downloads repository from GitHub
+
+Command
+
+git clone <Repository_URL>
+
+Example
+
+git clone https://github.com/user/project.git
+
+Stop Cloning
+
+Ctrl + C
+
+
+=========================================================
+9. .gitignore
+=========================================================
+
+Function
+→ Tells Git which files/folders
+  should NOT be tracked
+
+Create
+
 .gitignore
-==========================================
 
-Purpose:
-Ignore unwanted files/folders.
-
-Example:
+Example
 
 node_modules/
 .env
 *.log
 
-Important:
-✓ .gitignore is TRACKED
-✗ Files inside it are NOT tracked
+NOTE
 
-If already tracked:
+✔ .gitignore is TRACKED
+
+✖ Files written inside it are NOT TRACKED
+
+
+=========================================================
+10. REMOVING FILES FROM GIT
+=========================================================
+
+Delete File
+
+git rm <file_name>
+
+Example
+
+git rm index.html
+
+Remove From Git
+(Keep File On Computer)
+
+git rm --cached <file_name>
+
+Example
+
+git rm --cached index.html
+
+Remove Folder From Git
+
+git rm -r --cached <folder_name>
+
+Example
 
 git rm -r --cached node_modules
 
-==========================================
-BRANCHES
-==========================================
+
+=========================================================
+11. GIT BRANCHES
+=========================================================
+
+Function
+→ Work on new features without
+  affecting main branch
+
+List Branches
 
 git branch
-→ Show branches
+
+Create Branch
+
+git branch <branch_name>
+
+Example
 
 git branch login
-→ Create branch
+
+Switch Branch
+
+git switch <branch_name>
+
+Example
 
 git switch login
-→ Switch branch
 
-git switch -c login
-→ Create + Switch
+Create + Switch
 
-Workflow:
+git switch -c <branch_name>
 
-main
-   │
-Create Branch
-   │
-Work
-   │
-Commit
-   │
-Switch main
-   │
-git merge login
+Example
 
-==========================================
-MERGING
-==========================================
+git switch -c payment
+
+
+=========================================================
+12. git checkout
+=========================================================
+
+Function
+→ Older command for switching
+  branches
+
+Switch Branch
+
+git checkout <branch_name>
+
+Create + Switch
+
+git checkout -b <branch_name>
+
+
+=========================================================
+13. git merge
+=========================================================
+
+Function
+→ Combines one branch into another
+
+Workflow
 
 git switch main
+        ↓
+git merge <branch_name>
+
+Example
 
 git merge login
 
-Meaning:
-Take all changes from "login"
-and add them into "main"
 
-==========================================
-MERGE CONFLICT
-==========================================
+=========================================================
+14. MERGE CONFLICT
+=========================================================
 
-Occurs when:
+Occurs When
 
-Main
-↓
+Two branches edit the SAME LINE
+of the SAME FILE.
 
-Same line edited
+Resolve
 
-↑
-Login
+Edit File
+        ↓
+Remove Conflict Markers
+        ↓
+git add .
+        ↓
+git commit -m "Resolved Merge Conflict"
 
-Git cannot decide which version to keep.
+Conflict Markers
 
-Resolve:
-1. Edit file
-2. Remove conflict markers
-3. Save file
-4. git add .
-5. git commit
+<<<<<<< HEAD
+=======
+>>>>>>> login
 
-==========================================
-CHECKOUT (Older Command)
-==========================================
 
-git checkout main
-→ Switch branch
+=========================================================
+15. GITHUB REPOSITORY
+=========================================================
 
-git checkout -b login
-→ Create + Switch
+Function
+→ Online storage for Git projects
 
-Modern replacement:
+Steps
 
-git switch
-git switch -c
+GitHub
+        ↓
+New Repository
+        ↓
+Create Repository
 
-==========================================
-CLONE
-==========================================
 
-git clone URL
+=========================================================
+16. git remote
+=========================================================
 
-Downloads a repository from GitHub.
+Function
+→ Connects local project to GitHub
 
-If cloning stops midway:
-Delete folder
-Clone again
+Add Remote
 
-==========================================
-COMMON COMMAND FLOW
-==========================================
+git remote add origin <Repository_URL>
+
+Example
+
+git remote add origin https://github.com/user/project.git
+
+View Remote
+
+git remote -v
+
+
+=========================================================
+17. git push
+=========================================================
+
+Function
+→ Uploads commits to GitHub
+
+First Push
+
+git push -u origin main
+
+Next Pushes
+
+git push
+
+
+=========================================================
+18. git pull
+=========================================================
+
+Function
+→ Downloads latest changes
+  from GitHub
+
+Command
+
+git pull
+
+
+=========================================================
+19. FORK vs CLONE
+=========================================================
+
+Fork
+
+GitHub
+        ↓
+GitHub
+
+Function
+
+→ Copies repository to
+  YOUR GitHub account.
+
+Clone
+
+GitHub
+        ↓
+Your Computer
+
+Function
+
+→ Downloads repository
+  to your computer.
+
+
+=========================================================
+20. PULL REQUEST (PR)
+=========================================================
+
+Function
+
+→ Request to merge your
+  changes into another repository.
+
+Workflow
+
+Fork
+        ↓
+Clone
+        ↓
+Edit Code
+        ↓
+Commit
+        ↓
+Push
+        ↓
+Create Pull Request
+
+
+=========================================================
+21. GIT STASH
+=========================================================
+
+Function
+
+→ Temporarily saves your uncommitted
+  changes without committing them.
+
+Useful When
+
+You are working on something,
+but suddenly need to switch branches.
+
+Save Changes
+
+git stash
+
+View Saved Stashes
+
+git stash list
+
+Restore Latest Stash
+
+git stash pop
+
+Restore Without Removing
+
+git stash apply
+
+Delete Latest Stash
+
+git stash drop
+
+Delete All Stashes
+
+git stash clear
+
+Simple Workflow
+
+Working
+      ↓
+git stash
+      ↓
+Switch Branch
+      ↓
+Come Back
+      ↓
+git stash pop
+
+
+=========================================================
+22. MOST USED COMMANDS
+=========================================================
+
+git status
+
+git add .
+
+git commit -m "<message>"
+
+git log --oneline
+
+git diff
+
+git branch
+
+git switch <branch_name>
+
+git merge <branch_name>
+
+git push
+
+git pull
+
+git stash
+
+git clone <Repository_URL>
+
+
+=========================================================
+23. COMPLETE GIT WORKFLOW
+=========================================================
 
 Create Project
-      ↓
+        ↓
 git init
-      ↓
-Create Files
-      ↓
+        ↓
+Create .gitignore
+        ↓
+Create/Edit Files
+        ↓
 git status
-      ↓
-git add .
-      ↓
-git commit -m "First Commit"
-      ↓
-git log
-
-==========================================
-UPDATE PROJECT
-==========================================
-
-Edit Files
-      ↓
-git status
-      ↓
+        ↓
 git diff
-      ↓
+        ↓
 git add .
-      ↓
-git commit -m "Updated"
-      ↓
-git log (or) git log --oneline
-
-==========================================
-BRANCH WORKFLOW
-==========================================
-
-main
-   │
-git switch -c login
-   │
-Work
-   │
+        ↓
+git commit -m "<message>"
+        ↓
+git log --oneline
+        ↓
+Create GitHub Repository
+        ↓
+git remote add origin <Repository_URL>
+        ↓
+git push -u origin main
+        ↓
+Future Changes
+        ↓
+Edit Files
+        ↓
+git status
+        ↓
+git diff
+        ↓
 git add .
-   │
-git commit
-   │
+        ↓
+git commit -m "<message>"
+        ↓
+git push
+
+
+=========================================================
+24. BRANCH WORKFLOW
+=========================================================
+
+git branch <branch_name>
+        ↓
+git switch <branch_name>
+        ↓
+Edit Files
+        ↓
+git add .
+        ↓
+git commit -m "<message>"
+        ↓
 git switch main
-   │
-git merge login
+        ↓
+git merge <branch_name>
+        ↓
+git push
 
-==========================================
-MEMORY TRICKS
-==========================================
+
+=========================================================
+25. EASY MEMORY TRICKS
+=========================================================
 
 git init
 → Start Git
@@ -286,77 +586,40 @@ git log
 git diff
 → Difference
 
+git clone
+→ Download
+
+git push
+→ Upload
+
+git pull
+→ Download Latest
+
 git branch
 → Create/List Branch
 
 git switch
-→ Move Branch
+→ Change Branch
 
 git merge
 → Combine Branches
 
-git clone
-→ Download Repository
+git stash
+→ Save Work Temporarily
+
+git remote
+→ Connect Local ↔ GitHub
 
 .gitignore
 → Ignore Files
 
-==========================================
-INTERVIEW ONE-LINERS
-==========================================
-
-Git
-→ Version Control System.
-
-GitHub
-→ Cloud hosting for Git repositories.
-
-Repository
-→ Project managed by Git.
-
-Commit
-→ Snapshot of project.
-
-Branch
-→ Separate line of development.
-
-Merge
-→ Combine branches.
+Fork
+→ GitHub → GitHub
 
 Clone
-→ Copy repository to local machine.
+→ GitHub → Computer
 
-Merge Conflict
-→ Git cannot automatically merge changes.
+Pull Request
+→ Request to Merge
 
-.gitignore
-→ Prevents Git from tracking specified files.
-
-==========================================
-COMMANDS SUMMARY
-==========================================
-
-git --version
-git config --list
-git init
-git status
-git add .
-git add filename
-git commit -m "Message"
-git log
-git log --oneline
-git diff
-git diff --staged
-git branch
-git branch branchName
-git switch branchName
-git switch -c branchName
-git merge branchName
-git checkout branchName
-git checkout -b branchName
-git clone URL
-git rm -r --cached folderName
-
-==========================================
-END OF GIT LOCAL COMMANDS
-==========================================
+=========================================================
