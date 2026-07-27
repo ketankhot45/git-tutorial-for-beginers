@@ -1,6 +1,6 @@
 #A sample Repo for testing how git works
 
-The Best to code are below
+The Best to code are listed below here:
 
 -Eat 
 
