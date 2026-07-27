@@ -11,4 +11,4 @@ The Best Ways are
 -Repeat
 
 
-Thats it, Thank Tou
+Thats it, Thank You!
