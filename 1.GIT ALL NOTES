@@ -1,0 +1,362 @@
+==========================================
+         GIT & GITHUB QUICK NOTES
+==========================================
+
+WHAT IS GIT?
+------------
+Git = Version Control System
+→ Tracks changes in project files.
+→ Helps collaborate with other developers.
+→ Stores project history.
+
+WHAT IS GITHUB?
+---------------
+GitHub = Cloud platform to store Git repositories online.
+
+==========================================
+GIT WORKFLOW
+==========================================
+
+Working Directory
+        ↓
+    git status
+        ↓
+     git add .
+        ↓
+   Staging Area
+        ↓
+git commit -m "Message"
+        ↓
+ Local Repository
+        ↓
+    git push
+        ↓
+ GitHub Repository
+
+To download latest changes:
+GitHub Repository
+        ↓
+     git pull
+        ↓
+ Local Repository
+
+==========================================
+GIT SETUP (Run Once)
+==========================================
+
+git --version
+→ Check Git installation
+
+git config --global user.name "Your Name"
+→ Set username
+
+git config --global user.email "your@email.com"
+→ Set email
+
+git config --global core.editor "code --wait"
+→ Set VS Code as Git editor
+
+git config --list
+→ Show Git configuration
+
+==========================================
+START A PROJECT
+==========================================
+
+Create Folder
+      ↓
+git init
+      ↓
+.git folder created
+      ↓
+Git starts tracking project
+
+==========================================
+MOST USED COMMANDS
+==========================================
+
+git status
+→ Shows changed files
+
+git add .
+→ Adds all files to staging area
+
+git add filename
+→ Adds only one file
+
+git commit -m "Message"
+→ Saves a snapshot
+
+git log
+→ Shows commit history
+
+git log --oneline
+→ Short commit history
+
+git diff
+→ Shows what changed
+
+git diff --staged
+→ Shows staged changes
+
+==========================================
+.gitignore
+==========================================
+
+Purpose:
+Ignore unwanted files/folders.
+
+Example:
+
+node_modules/
+.env
+*.log
+
+Important:
+✓ .gitignore is TRACKED
+✗ Files inside it are NOT tracked
+
+If already tracked:
+
+git rm -r --cached node_modules
+
+==========================================
+BRANCHES
+==========================================
+
+git branch
+→ Show branches
+
+git branch login
+→ Create branch
+
+git switch login
+→ Switch branch
+
+git switch -c login
+→ Create + Switch
+
+Workflow:
+
+main
+   │
+Create Branch
+   │
+Work
+   │
+Commit
+   │
+Switch main
+   │
+git merge login
+
+==========================================
+MERGING
+==========================================
+
+git switch main
+
+git merge login
+
+Meaning:
+Take all changes from "login"
+and add them into "main"
+
+==========================================
+MERGE CONFLICT
+==========================================
+
+Occurs when:
+
+Main
+↓
+
+Same line edited
+
+↑
+Login
+
+Git cannot decide which version to keep.
+
+Resolve:
+1. Edit file
+2. Remove conflict markers
+3. Save file
+4. git add .
+5. git commit
+
+==========================================
+CHECKOUT (Older Command)
+==========================================
+
+git checkout main
+→ Switch branch
+
+git checkout -b login
+→ Create + Switch
+
+Modern replacement:
+
+git switch
+git switch -c
+
+==========================================
+CLONE
+==========================================
+
+git clone URL
+
+Downloads a repository from GitHub.
+
+If cloning stops midway:
+Delete folder
+Clone again
+
+==========================================
+COMMON COMMAND FLOW
+==========================================
+
+Create Project
+      ↓
+git init
+      ↓
+Create Files
+      ↓
+git status
+      ↓
+git add .
+      ↓
+git commit -m "First Commit"
+      ↓
+git log
+
+==========================================
+UPDATE PROJECT
+==========================================
+
+Edit Files
+      ↓
+git status
+      ↓
+git diff
+      ↓
+git add .
+      ↓
+git commit -m "Updated"
+      ↓
+git log (or) git log --oneline
+
+==========================================
+BRANCH WORKFLOW
+==========================================
+
+main
+   │
+git switch -c login
+   │
+Work
+   │
+git add .
+   │
+git commit
+   │
+git switch main
+   │
+git merge login
+
+==========================================
+MEMORY TRICKS
+==========================================
+
+git init
+→ Start Git
+
+git status
+→ Check
+
+git add
+→ Stage
+
+git commit
+→ Save
+
+git log
+→ History
+
+git diff
+→ Difference
+
+git branch
+→ Create/List Branch
+
+git switch
+→ Move Branch
+
+git merge
+→ Combine Branches
+
+git clone
+→ Download Repository
+
+.gitignore
+→ Ignore Files
+
+==========================================
+INTERVIEW ONE-LINERS
+==========================================
+
+Git
+→ Version Control System.
+
+GitHub
+→ Cloud hosting for Git repositories.
+
+Repository
+→ Project managed by Git.
+
+Commit
+→ Snapshot of project.
+
+Branch
+→ Separate line of development.
+
+Merge
+→ Combine branches.
+
+Clone
+→ Copy repository to local machine.
+
+Merge Conflict
+→ Git cannot automatically merge changes.
+
+.gitignore
+→ Prevents Git from tracking specified files.
+
+==========================================
+COMMANDS SUMMARY
+==========================================
+
+git --version
+git config --list
+git init
+git status
+git add .
+git add filename
+git commit -m "Message"
+git log
+git log --oneline
+git diff
+git diff --staged
+git branch
+git branch branchName
+git switch branchName
+git switch -c branchName
+git merge branchName
+git checkout branchName
+git checkout -b branchName
+git clone URL
+git rm -r --cached folderName
+
+==========================================
+END OF GIT LOCAL COMMANDS
+==========================================

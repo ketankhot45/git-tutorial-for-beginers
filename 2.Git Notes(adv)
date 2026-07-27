@@ -1,0 +1,463 @@
+==========================================
+        GIT & GITHUB QUICK NOTES
+==========================================
+
+Git
+→ Version Control System (Tracks code changes)
+
+GitHub
+→ Online platform to store Git repositories
+
+Repository (Repo)
+→ Folder tracked by Git
+
+
+==========================================
+1. GIT CONFIGURATION (One Time Setup)
+==========================================
+
+Check Git Version
+git --version
+
+Set Username
+git config --global user.name "<Your Name>"
+
+Set Email
+git config --global user.email "<Your Email>"
+
+Set VS Code as Default Editor
+git config --global core.editor "code --wait"
+
+Check Configuration
+git config --list
+
+
+==========================================
+2. GIT WORKFLOW
+==========================================
+
+Working Directory
+        ↓
+git add <file> / git add .
+        ↓
+Staging Area
+        ↓
+git commit -m "<Commit Message>"
+        ↓
+Local Repository
+        ↓
+git push
+        ↓
+GitHub (Remote Repository)
+
+
+==========================================
+3. INITIALIZE GIT
+==========================================
+
+Initialize Repository
+git init
+
+Creates
+.git folder
+
+
+==========================================
+4. CHECK STATUS
+==========================================
+
+Check Repository Status
+git status
+
+Shows
+✔ Modified Files
+✔ Untracked Files
+✔ Staged Files
+✔ Branch Name
+
+
+==========================================
+5. ADD FILES
+==========================================
+
+Add One File
+git add <file_name>
+
+Example
+git add index.html
+
+Add All Files
+git add .
+
+
+==========================================
+6. COMMIT
+==========================================
+
+Save Changes
+git commit -m "<Commit Message>"
+
+Example
+git commit -m "Added Login Page"
+
+
+==========================================
+7. COMMIT HISTORY
+==========================================
+
+Full History
+git log
+
+Short History
+git log --oneline
+
+
+==========================================
+8. SEE CHANGES
+==========================================
+
+View Unstaged Changes
+git diff
+
+View Staged Changes
+git diff --staged
+
+
+==========================================
+9. CLONE REPOSITORY
+==========================================
+
+Clone Repository
+git clone <Repository URL>
+
+Example
+git clone https://github.com/user/project.git
+
+Stop Cloning
+Ctrl + C
+
+
+==========================================
+10. .GITIGNORE
+==========================================
+
+Create File
+
+.gitignore
+
+Example
+
+node_modules/
+.env
+*.log
+
+Purpose
+Ignore files/folders from Git Tracking
+
+NOTE
+.gitignore is TRACKED
+Files inside it are NOT TRACKED
+
+
+==========================================
+11. REMOVE FILES FROM GIT
+==========================================
+
+Delete File
+git rm <file_name>
+
+Example
+git rm index.html
+
+Stop Tracking File
+(Keep file on computer)
+
+git rm --cached <file_name>
+
+Stop Tracking Folder
+
+git rm -r --cached <folder_name>
+
+Example
+
+git rm -r --cached node_modules
+
+
+==========================================
+12. BRANCHES
+==========================================
+
+List Branches
+git branch
+
+Create Branch
+git branch <branch_name>
+
+Example
+git branch login
+
+Switch Branch
+git switch <branch_name>
+
+Example
+git switch login
+
+Create + Switch
+git switch -c <branch_name>
+
+Example
+git switch -c payment
+
+
+==========================================
+13. CHECKOUT (Older Command)
+==========================================
+
+Switch Branch
+
+git checkout <branch_name>
+
+Create + Switch
+
+git checkout -b <branch_name>
+
+
+==========================================
+14. MERGE
+==========================================
+
+Switch to Main Branch
+
+git switch main
+
+Merge Branch
+
+git merge <branch_name>
+
+Example
+
+git merge login
+
+
+==========================================
+15. MERGE CONFLICT
+==========================================
+
+Occurs When
+
+Two branches modify the SAME LINE
+of the SAME FILE.
+
+Resolve Steps
+
+Edit File
+        ↓
+Remove Conflict Markers
+        ↓
+git add .
+        ↓
+git commit -m "Resolved Merge Conflict"
+
+
+Conflict Markers
+
+<<<<<<< HEAD
+=======
+>>>>>>> login
+
+
+==========================================
+16. MOST COMMONLY USED COMMANDS
+==========================================
+
+git status
+
+git add .
+
+git commit -m "<message>"
+
+git log --oneline
+
+git diff
+
+git branch
+
+git switch <branch>
+
+git merge <branch>
+
+git clone <url>
+
+
+==========================================
+17. IMPORTANT INTERVIEW POINTS
+==========================================
+
+git init
+→ Creates .git folder
+
+git status
+→ Shows current status
+
+git add
+→ Moves files to Staging Area
+
+git commit
+→ Saves snapshot
+
+git log
+→ Shows commit history
+
+git diff
+→ Shows code changes
+
+git branch
+→ Creates/Lists branches
+
+git switch
+→ Switches branch
+
+git merge
+→ Combines branches
+
+.gitignore
+→ Ignores files/folders
+
+git clone
+→ Downloads repository
+
+
+==========================================
+18. COMPLETE GIT WORKFLOW
+==========================================
+
+Create Project
+        ↓
+git init
+        ↓
+Create .gitignore
+        ↓
+Create/Edit Files
+        ↓
+git status
+        ↓
+git diff
+        ↓
+git add .
+        ↓
+git status
+        ↓
+git diff --staged
+        ↓
+git commit -m "<Commit Message>"
+        ↓
+git log --oneline
+        ↓
+(Repeat whenever files change)
+
+
+==========================================
+19. BRANCH WORKFLOW
+==========================================
+
+git branch <branch_name>
+        ↓
+git switch <branch_name>
+        ↓
+Edit Files
+        ↓
+git add .
+        ↓
+git commit -m "<message>"
+        ↓
+git switch main
+        ↓
+git merge <branch_name>
+
+
+==========================================
+20. GITHUB WORKFLOW
+==========================================
+
+Create Repository on GitHub
+        ↓
+git remote add origin <Repository URL>
+        ↓
+git branch -M main
+        ↓
+git push -u origin main
+        ↓
+Future Changes
+        ↓
+git add .
+        ↓
+git commit -m "<message>"
+        ↓
+git push
+
+
+==========================================
+21. COMPLETE DAILY WORKFLOW
+==========================================
+
+Start Work
+        ↓
+git status
+        ↓
+Edit Files
+        ↓
+git diff
+        ↓
+git add .
+        ↓
+git commit -m "<message>"
+        ↓
+git push
+        ↓
+Done ✔
+
+
+==========================================
+22. EASY MEMORY TRICKS
+==========================================
+
+git init
+→ Start Git
+
+git status
+→ Check
+
+git add
+→ Stage
+
+git commit
+→ Save
+
+git log
+→ History
+
+git diff
+→ Difference
+
+git branch
+→ Create/List Branch
+
+git switch
+→ Change Branch
+
+git merge
+→ Combine Branches
+
+git clone
+→ Download Repository
+
+git push
+→ Upload to GitHub
+
+git pull
+→ Download Latest Changes
+
+.gitignore
+→ Ignore Files
+
+==========================================
